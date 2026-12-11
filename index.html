@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PokéBattle: armá equipos con datos reales de la PokéAPI y enfrentá a la IA en duelos por turnos.">
+  <meta name="theme-color" content="#1e2a5a">
+  <title>PokéBattle</title>
+  <link rel="icon" href="img/emblema.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/storage.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/batalla.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <h1 class="marca">
+      <a class="marca__enlace" href="#/perfiles">
+        <img class="marca__emblema" src="img/emblema.svg" alt="" width="40" height="40">
+        PokéBattle
+      </a>
+    </h1>
+    <nav class="navegacion" aria-label="Secciones">
+      <ul class="navegacion__lista">
+        <li><a class="navegacion__enlace" href="#/perfiles" data-ruta="perfiles">Entrenadores</a></li>
+        <li><a class="navegacion__enlace" href="#/equipos" data-ruta="equipos">Equipos</a></li>
+        <li><a class="navegacion__enlace" href="#/buscar" data-ruta="buscar">Buscar</a></li>
+        <li><a class="navegacion__enlace" href="#/duelo" data-ruta="duelo">Duelo</a></li>
+      </ul>
+    </nav>
+    <p class="perfil-activo" id="perfil-activo">Sin entrenador elegido</p>
+  </header>
+
+  <main class="contenido" id="contenido">
+    <p class="aviso" id="aviso-ruta" role="status" hidden></p>
+
+    <!-- Vista 1: inicio y perfiles -->
+    <section class="vista" id="vista-perfiles" data-vista="perfiles" aria-labelledby="titulo-perfiles">
+      <div class="vista__encabezado">
+        <h2 class="vista__titulo" id="titulo-perfiles" tabindex="-1">Entrenadores</h2>
+        <p class="vista__intro">Elegí con quién vas a jugar. Cada entrenador guarda sus equipos y su récord de duelos.</p>
+      </div>
+      <form class="formulario formulario--linea" id="form-perfil">
+        <div class="campo">
+          <label class="campo__etiqueta" for="nombre-perfil">Nombre del entrenador nuevo</label>
+          <input class="campo__control" id="nombre-perfil" name="nombre" type="text" required minlength="3" maxlength="20" autocomplete="off" aria-describedby="error-nombre-perfil">
+          <p class="mensaje-error" id="error-nombre-perfil" hidden></p>
+        </div>
+        <button class="boton boton--principal" type="submit">Crear entrenador</button>
+      </form>
+      <ul class="lista-perfiles" id="lista-perfiles"></ul>
+      <p class="estado-vacio" id="perfiles-vacio">Todavía no hay entrenadores. Creá el primero con el formulario de arriba.</p>
+    </section>
+
+    <!-- Vista 2: equipos del perfil activo -->
+    <section class="vista" id="vista-equipos" data-vista="equipos" aria-labelledby="titulo-equipos" hidden>
+      <div class="vista__encabezado">
+        <h2 class="vista__titulo" id="titulo-equipos" tabindex="-1">Equipos</h2>
+        <p class="vista__intro">Cada equipo lleva hasta 6 Pokémon. En el duelo salen en este orden.</p>
+      </div>
+      <form class="formulario formulario--linea" id="form-equipo">
+        <div class="campo">
+          <label class="campo__etiqueta" for="nombre-equipo">Nombre del equipo nuevo</label>
+          <input class="campo__control" id="nombre-equipo" name="nombre" type="text" required maxlength="30" autocomplete="off" aria-describedby="error-nombre-equipo">
+          <p class="mensaje-error" id="error-nombre-equipo" hidden></p>
+        </div>
+        <button class="boton boton--principal" type="submit">Crear equipo</button>
+      </form>
+      <div class="lista-equipos" id="lista-equipos"></div>
+      <p class="estado-vacio" id="equipos-vacio">Este entrenador no tiene equipos. Creá uno y después buscá Pokémon para llenarlo.</p>
+    </section>
+
+    <!-- Vista 3: buscador y ficha -->
+    <section class="vista" id="vista-buscar" data-vista="buscar" aria-labelledby="titulo-buscar" hidden>
+      <div class="vista__encabezado">
+        <h2 class="vista__titulo" id="titulo-buscar" tabindex="-1">Buscar Pokémon</h2>
+        <p class="vista__intro">Los datos vienen de la PokéAPI. Lo que ya consultaste queda guardado y carga al instante.</p>
+      </div>
+      <form class="formulario formulario--linea" id="form-busqueda" role="search">
+        <div class="campo">
+          <label class="campo__etiqueta" for="busqueda">Nombre o número</label>
+          <input class="campo__control" id="busqueda" name="busqueda" type="search" required autocomplete="off" spellcheck="false" aria-describedby="ayuda-busqueda error-busqueda">
+          <p class="campo__ayuda" id="ayuda-busqueda">En inglés, como en la PokéAPI: pikachu, mr-mime o 25.</p>
+          <p class="mensaje-error" id="error-busqueda" hidden></p>
+        </div>
+        <button class="boton boton--principal" type="submit" id="boton-buscar">Buscar</button>
+      </form>
+      <div class="estado" id="estado-busqueda" role="status" aria-live="polite"></div>
+
+      <article class="ficha" id="ficha" aria-labelledby="ficha-nombre" hidden>
+        <div class="ficha__retrato">
+          <img class="ficha__sprite" id="ficha-sprite" src="img/sin-imagen.svg" alt="" width="192" height="192">
+        </div>
+        <div class="ficha__datos">
+          <p class="ficha__numero" id="ficha-numero"></p>
+          <h3 class="ficha__nombre" id="ficha-nombre">Pokémon</h3>
+          <ul class="tipos" id="ficha-tipos" aria-label="Tipos"></ul>
+          <dl class="stats" id="ficha-stats"></dl>
+        </div>
+        <div class="ficha__movimientos">
+          <h4 class="ficha__subtitulo">Movimientos de batalla</h4>
+          <ol class="lista-movimientos" id="ficha-movimientos"></ol>
+        </div>
+        <form class="formulario formulario--linea ficha__agregar" id="form-agregar">
+          <div class="campo">
+            <label class="campo__etiqueta" for="equipo-destino">Agregar a un equipo</label>
+            <select class="campo__control" id="equipo-destino" name="equipo" required aria-describedby="error-equipo-destino">
+              <option value="">Elegí un equipo</option>
+            </select>
+            <p class="mensaje-error" id="error-equipo-destino" hidden></p>
+          </div>
+          <button class="boton boton--principal" type="submit">Agregar al equipo</button>
+          <p class="mensaje-exito" id="exito-agregar" role="status" hidden></p>
+        </form>
+      </article>
+    </section>
+
+    <!-- Vista 4: duelo -->
+    <section class="vista" id="vista-duelo" data-vista="duelo" aria-labelledby="titulo-duelo" hidden>
+      <div class="vista__encabezado">
+        <h2 class="vista__titulo" id="titulo-duelo" tabindex="-1">Duelo</h2>
+        <p class="vista__intro">La IA arma un equipo de 3 Pokémon al azar. Ataca primero el más rápido.</p>
+      </div>
+
+      <form class="formulario formulario--linea" id="form-duelo">
+        <div class="campo">
+          <label class="campo__etiqueta" for="equipo-duelo">Equipo para el duelo</label>
+          <select class="campo__control" id="equipo-duelo" name="equipo" required aria-describedby="error-equipo-duelo">
+            <option value="">Elegí un equipo</option>
+          </select>
+          <p class="mensaje-error" id="error-equipo-duelo" hidden></p>
+        </div>
+        <button class="boton boton--principal" type="submit" id="boton-empezar">Empezar duelo</button>
+      </form>
+      <div class="estado" id="estado-duelo" role="status" aria-live="polite"></div>
+
+      <div class="resultado" id="resultado-duelo" hidden>
+        <h3 class="resultado__titulo" id="resultado-titulo">Resultado del duelo</h3>
+        <p class="resultado__detalle" id="resultado-detalle"></p>
+        <button class="boton boton--principal" type="button" id="boton-otro-duelo">Jugar otro duelo</button>
+      </div>
+
+      <div class="arena" id="arena" hidden>
+        <article class="luchador luchador--ia" id="luchador-ia" aria-labelledby="nombre-ia">
+          <p class="luchador__bando">Rival (IA)</p>
+          <h3 class="luchador__nombre" id="nombre-ia">Pokémon rival</h3>
+          <ul class="tipos" id="tipos-ia" aria-label="Tipos del rival"></ul>
+          <img class="luchador__sprite" id="sprite-ia" src="img/sin-imagen.svg" alt="" width="160" height="160">
+          <div class="hp">
+            <label class="hp__etiqueta" for="hp-ia">HP</label>
+            <meter class="hp__barra" id="hp-ia" min="0" max="1" value="1"></meter>
+            <p class="hp__texto" id="hp-ia-texto"></p>
+          </div>
+          <ol class="reserva" id="reserva-ia" aria-label="Equipo del rival"></ol>
+        </article>
+
+        <article class="luchador luchador--jugador" id="luchador-jugador" aria-labelledby="nombre-jugador">
+          <p class="luchador__bando">Tu Pokémon</p>
+          <h3 class="luchador__nombre" id="nombre-jugador">Tu Pokémon</h3>
+          <ul class="tipos" id="tipos-jugador" aria-label="Tipos de tu Pokémon"></ul>
+          <img class="luchador__sprite" id="sprite-jugador" src="img/sin-imagen.svg" alt="" width="160" height="160">
+          <div class="hp">
+            <label class="hp__etiqueta" for="hp-jugador">HP</label>
+            <meter class="hp__barra" id="hp-jugador" min="0" max="1" value="1"></meter>
+            <p class="hp__texto" id="hp-jugador-texto"></p>
+          </div>
+          <ol class="reserva" id="reserva-jugador" aria-label="Tu equipo"></ol>
+        </article>
+
+        <fieldset class="movimientos" id="movimientos">
+          <legend class="movimientos__titulo">Elegí un movimiento</legend>
+          <div class="movimientos__botones" id="botones-movimiento"></div>
+        </fieldset>
+
+        <section class="registro" aria-labelledby="titulo-registro">
+          <h3 class="registro__titulo" id="titulo-registro">Lo que pasó</h3>
+          <ol class="registro__lista" id="registro-duelo" aria-live="polite"></ol>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Proyecto final de Diseño y Programación Web, UCENFOTEC. Kenneth Andrey Cedeño Carrillo, 2026.</p>
+    <p>Datos e imágenes de <a href="https://pokeapi.co/">PokéAPI</a>. Pokémon es una marca de Nintendo, Game Freak y The Pokémon Company; este es un proyecto académico sin fines de lucro.</p>
+  </footer>
+</body>
+</html>

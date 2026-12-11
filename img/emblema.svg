@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="titulo">
+  <title id="titulo">Emblema de PokéBattle: dos rayos cruzados en un escudo</title>
+  <path d="M32 3 57 15v17c0 15-11 25-25 29C18 57 7 47 7 32V15Z" fill="#1e2a5a"/>
+  <path d="M32 9 51 18v14c0 11-8 19-19 23-11-4-19-12-19-23V18Z" fill="#f3f7f4"/>
+  <path d="M19 17h11l-5 13h8L18 48l4-14h-7Z" fill="#0e8a7e"/>
+  <path d="M45 17H34l5 13h-8l15 18-4-14h7Z" fill="#c42d63"/>
+</svg>
