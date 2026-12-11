@@ -1,0 +1,70 @@
+# CI: valida el sitio en cada push y pull request.
+# Pasos: validador W3C (vnu) del HTML y del CSS, html-validate, ESLint, Stylelint y pruebas de Playwright.
+# El sitio se publica con GitHub Pages directamente desde la rama main.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Validar y probar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: .github
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: .github/package-lock.json
+
+      - name: Instalar Java (para el validador W3C)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar herramientas
+        run: npm ci --no-audit --no-fund
+
+      - name: Validador W3C y html-validate (HTML)
+        run: npm run html
+
+      - name: Validador W3C y Stylelint (CSS)
+        run: npm run css
+
+      - name: ESLint (JavaScript)
+        run: npm run lint
+
+      - name: Instalar Chromium para Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Pruebas de Playwright (una o más por criterio de la rúbrica)
+        run: npm test
+        env:
+          CI: true
+
+      - name: Guardar el reporte si algo falló
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-playwright
+          path: .github/test-results/
+          retention-days: 7

@@ -1,0 +1,14 @@
+{
+  "extends": [
+    "stylelint-config-standard"
+  ],
+  "rules": {
+    "selector-class-pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+    "selector-id-pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+    "custom-property-pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+    "comment-empty-line-before": null,
+    "no-descending-specificity": null,
+    "media-feature-range-notation": "prefix"
+  },
+  "//": "media-feature-range-notation en 'prefix': las consignas piden literalmente @media (min-width: ...), no la notación (width >= ...)."
+}

@@ -1,0 +1,9 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "no-inline-style": "error",
+    "no-trailing-whitespace": "error",
+    "void-style": ["error", { "style": "omit" }],
+    "heading-level": ["error", { "allowMultipleH1": false }]
+  }
+}

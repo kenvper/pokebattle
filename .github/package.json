@@ -1,0 +1,23 @@
+{
+  "name": "pokebattle-verificacion",
+  "private": true,
+  "type": "module",
+  "description": "Herramientas de verificación (CI) de PokéBattle. No forman parte del sitio publicado.",
+  "scripts": {
+    "verificar": "npm run html && npm run css && npm run lint && npm test",
+    "html": "java -jar node_modules/vnu-jar/build/dist/vnu.jar --format text ../index.html && html-validate --config .htmlvalidate.json ../index.html",
+    "css": "java -jar node_modules/vnu-jar/build/dist/vnu.jar --css --format text ../css/estilos.css && stylelint --max-warnings 0 --config .stylelintrc.json ../css/estilos.css",
+    "lint": "cd .. && eslint --max-warnings 0 --config .github/eslint.config.mjs js/*.js",
+    "test": "playwright test --config pruebas/playwright.config.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.61.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "html-validate": "^11.28.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
+    "vnu-jar": "^26.12.9"
+  }
+}
