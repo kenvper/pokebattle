@@ -160,25 +160,61 @@ npx playwright install chromium
 npm run verificar
 ```
 
+## Ficha técnica: qué quisimos construir
+
+Antes de escribir código fijamos qué tenía que hacer la aplicación y cuándo la íbamos a dar por terminada. Sobre esta ficha iteramos hasta cumplir la rúbrica.
+
+| Definición | Lo que fijamos |
+|:--|:--|
+| Enunciado | Opción A, PokéBattle. |
+| Objetivo | Duelos Pokémon por turnos contra la IA con datos reales de la PokéAPI, sin backend. |
+| Quién la usa | Una o varias personas en el mismo navegador, cada una con su perfil de entrenador. Tiene que poder jugarse en el celular. |
+| Vistas | Entrenadores, Equipos, Buscar y Duelo, en un solo `index.html`. Equipos y Duelo exigen un perfil activo. |
+| Datos | Perfiles con récord, equipos de hasta 6, caché de Pokémon y perfil activo, todo en `localStorage`. |
+| Reglas de batalla | La fórmula de daño del enunciado sin cambios, con mínimo 1; ataca primero el más rápido (empate: el jugador); sin contraataque tras un K.O.; relevo en orden; IA con 3 Pokémon al azar de una lista fija. |
+| Reglas de los formularios | Las de la tabla «Validación de formularios», con el error junto al campo. |
+| Calidad | HTML semántico, CSS propio con Flexbox, Grid y 3 breakpoints; JavaScript puro, sin `innerHTML`; validadores sin errores. |
+| Extras | Los tres del enunciado: ventaja por tipos, PP limitados y golpe crítico. |
+| Fuera de alcance | Cuentas en línea, duelos entre personas, animaciones de ataque y estados como veneno o parálisis. |
+| Terminado cuando | Cada fila de la rúbrica y cada requisito del enunciado tienen una prueba automática que pasa, y el sitio publicado funciona en incógnito. |
+
+### Cómo iteramos
+
+1. **Primera versión completa** a partir de la ficha: los cinco scripts, las cuatro vistas y los estilos.
+2. **Validadores:** marcaron encabezados vacíos antes de cargar datos y listas desplegables sin opción inicial. Los corregimos.
+3. **Revisión visual con capturas a 400, 1000 y 1440 px:**
+   - mientras cargaba la imagen nueva se seguía viendo el Pokémon anterior;
+   - había un hueco grande en la arena de escritorio;
+   - el botón «Agregar al equipo» ocupaba todo el ancho;
+   - el pedestal de la ficha se veía como una mancha.
+
+   Corregimos las cuatro cosas.
+4. **Pruebas automáticas:**
+   - a 400 px aparecía scroll horizontal en el buscador;
+   - la caché aceptaba un dato dañado con forma de lista.
+
+   Corregimos las dos.
+5. **Revisión de seguridad:** el servidor local de las pruebas podía salirse de su carpeta. Lo corregimos.
+6. **Publicación:** lo jugamos completo en el sitio publicado, con la PokéAPI real, y volvimos a revisar todo contra la rúbrica.
+
 ## Declaración de uso de IA
 
 Usamos **Claude (Anthropic)** como asistente durante todo el proyecto.
 
-**Qué le preguntamos:**
+**Qué decidimos:**
+- escoger la opción A;
+- lo que contiene la ficha técnica de arriba;
+- el nivel de calidad: que todo cumpliera la rúbrica y lo verificaran pruebas automáticas;
+- incluir los tres extras.
 
+**Qué le pedimos a Claude:** que generara el código, los estilos y las pruebas automáticas a partir de esa ficha, y que nos explicara:
 - cómo navegar entre vistas con el hash de la URL y proteger las rutas que necesitan un perfil activo;
 - cómo repartir el código en archivos con una sola responsabilidad;
 - cómo recorrer la lista `moves` hasta tener 4 movimientos con daño y cómo armar la caché;
 - cómo mostrar los errores junto al campo sin perder la validación nativa (el evento `invalid`);
-- cómo ordenar los turnos y los cambios de Pokémon;
-- cómo escribir pruebas automáticas y el workflow de GitHub Actions.
+- cómo ordenar los turnos y los cambios de Pokémon.
 
-**Qué nos generó:** propuso la estructura de los archivos y escribió el código de las funciones, los estilos, los mensajes de la interfaz y las pruebas automáticas, a partir de los requisitos del enunciado.
-
-**Qué hicimos con eso:**
-
-- revisamos cada archivo y lo probamos a mano: perfiles, equipos, búsqueda con y sin internet, un duelo ganado y uno perdido, la recarga y el celular;
-- preparamos una guía para poder explicar y modificar cualquier parte en la presentación.
+**Cómo iteramos:** revisamos cada versión contra la rúbrica y pedimos correcciones hasta cumplirla (ver «Cómo iteramos»). Probamos perfiles, equipos, la búsqueda con y sin internet, un duelo ganado y uno perdido, la recarga y el celular.
 
 ## Créditos
 
