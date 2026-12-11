@@ -1,0 +1,1242 @@
+/* PokéBattle · estilos.css
+   Breakpoints (mobile-first): base < 600px celular, 600px tablet, 900px laptop, 1200px escritorio.
+   Dirección visual: un marcador deportivo impreso. Papel gris verdoso, tinta índigo, un color por
+   bando (turquesa el jugador, magenta el rival) y amarillo de señal para lo que está activo.
+   Bahnschrift (estilo DIN, condensada) para números y títulos; la letra del sistema para el texto. */
+
+/* ─── Paleta y valores repetidos ─── */
+:root {
+  --papel: #e4ebe6;
+  --papel-claro: #f3f7f4;
+  --blanco: #fff;
+  --tinta: #1e2a5a;
+  --tinta-suave: #4a5682;
+  --punto: #c9d3cc;
+  --jugador: #0b7a70;
+  --jugador-claro: #d3efe9;
+  --rival: #b8285a;
+  --rival-claro: #f7dbe5;
+  --senal: #f2b705;
+  --senal-claro: #fdf0c4;
+  --error: #a8201a;
+  --error-claro: #fdecea;
+  --letra-marcador: bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --letra-texto: "Segoe UI", system-ui, -apple-system, roboto, sans-serif;
+  --borde: 2px solid var(--tinta);
+  --sombra: 4px 4px 0 var(--tinta);
+  --radio-panel: 14px;
+  --radio-control: 8px;
+  --radio-pastilla: 999px;
+  --espacio: 1rem;
+  --ancho-maximo: 76rem;
+  --alto-toque: 44px;
+
+  /* Colores de los 18 tipos (fondos claros para que el texto índigo se lea bien) */
+  --tipo-normal: #d6d3c4;
+  --tipo-fire: #f6b08a;
+  --tipo-water: #9cc3f2;
+  --tipo-electric: #f6dc6b;
+  --tipo-grass: #a9dc8e;
+  --tipo-ice: #b7e6e6;
+  --tipo-fighting: #e59a8f;
+  --tipo-poison: #cfa3d8;
+  --tipo-ground: #e3c98d;
+  --tipo-flying: #c3c0f2;
+  --tipo-psychic: #f5a8c3;
+  --tipo-bug: #c8d97a;
+  --tipo-rock: #d2c18a;
+  --tipo-ghost: #b3a6d1;
+  --tipo-dragon: #a9a2f0;
+  --tipo-dark: #b9aaa0;
+  --tipo-steel: #c6cdd8;
+  --tipo-fairy: #f3bfdc;
+  --tipo-sin-tipo: #dde3e8;
+}
+
+/* ─── Reset y base ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--letra-texto);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--tinta);
+  background-color: var(--papel);
+  background-image: radial-gradient(var(--punto) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--tinta);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--senal);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ─── Cabecera y navegación ─── */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem var(--espacio);
+  padding: 0.75rem var(--espacio);
+  color: var(--papel-claro);
+  background-color: var(--tinta);
+}
+
+.marca {
+  font-family: var(--letra-marcador);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.marca__enlace {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.marca__emblema {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.perfil-activo {
+  margin-left: auto;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  border: 2px solid var(--tinta-suave);
+  border-radius: var(--radio-pastilla);
+}
+
+.perfil-activo--elegido {
+  font-weight: 600;
+  border-color: var(--jugador-claro);
+  background-color: var(--jugador);
+}
+
+.navegacion {
+  order: 3;
+  width: 100%;
+}
+
+.navegacion__lista {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.375rem;
+}
+
+.navegacion__enlace {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--alto-toque);
+  padding: 0.25rem 0.5rem;
+  font-family: var(--letra-marcador);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--papel-claro);
+  text-decoration: none;
+  border: 2px solid var(--tinta-suave);
+  border-radius: var(--radio-control);
+}
+
+.navegacion__enlace:hover {
+  border-color: var(--papel-claro);
+}
+
+.navegacion__enlace[aria-current="page"] {
+  color: var(--tinta);
+  background-color: var(--senal);
+  border-color: var(--senal);
+}
+
+/* ─── Contenido y vistas ─── */
+.contenido {
+  flex: 1;
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 1.5rem var(--espacio) 3rem;
+}
+
+.aviso {
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  background-color: var(--senal-claro);
+  border: var(--borde);
+  border-left-width: 8px;
+  border-radius: var(--radio-control);
+}
+
+.vista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.vista__titulo {
+  font-family: var(--letra-marcador);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.vista__titulo:focus {
+  outline: none;
+}
+
+.vista__intro {
+  max-width: 60ch;
+  margin-top: 0.375rem;
+  color: var(--tinta-suave);
+}
+
+.estado-vacio {
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--tinta-suave);
+  border: 2px dashed var(--tinta-suave);
+  border-radius: var(--radio-panel);
+}
+
+/* ─── Formularios ─── */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.campo__etiqueta {
+  font-weight: 600;
+}
+
+.campo__control {
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--blanco);
+  border: var(--borde);
+  border-radius: var(--radio-control);
+}
+
+.campo__control--invalido {
+  border-color: var(--error);
+  background-color: var(--error-claro);
+}
+
+.campo__ayuda {
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+}
+
+.mensaje-error {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--error);
+}
+
+.mensaje-exito {
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+  color: var(--jugador);
+  background-color: var(--jugador-claro);
+  border-radius: var(--radio-control);
+}
+
+/* ─── Botones ─── */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--alto-toque);
+  padding: 0.5rem 1.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  background-color: var(--papel-claro);
+  border: var(--borde);
+  border-radius: var(--radio-pastilla);
+  cursor: pointer;
+}
+
+.boton:hover {
+  background-color: var(--senal-claro);
+}
+
+.boton:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.boton--principal {
+  color: var(--blanco);
+  background-color: var(--tinta);
+}
+
+.boton--principal:hover {
+  background-color: var(--tinta-suave);
+}
+
+.boton--peligro {
+  color: var(--blanco);
+  background-color: var(--rival);
+  border-color: var(--rival);
+}
+
+.boton--peligro:hover {
+  background-color: var(--tinta);
+}
+
+.boton--sutil {
+  border-color: transparent;
+  background-color: transparent;
+  text-decoration: underline;
+}
+
+.boton--mini {
+  min-height: 32px;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.8rem;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ─── Tarjetas (perfiles y equipos comparten el panel impreso) ─── */
+.perfil,
+.equipo,
+.ficha,
+.luchador,
+.registro,
+.resultado {
+  background-color: var(--papel-claro);
+  border: var(--borde);
+  border-radius: var(--radio-panel);
+  box-shadow: var(--sombra);
+}
+
+.lista-perfiles {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.perfil {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1.25rem;
+}
+
+.perfil--activo {
+  border-color: var(--jugador);
+  box-shadow: 4px 4px 0 var(--jugador);
+}
+
+.perfil__nombre {
+  font-family: var(--letra-marcador);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.perfil__marca {
+  align-self: flex-start;
+  padding: 0 0.625rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--blanco);
+  background-color: var(--jugador);
+  border-radius: var(--radio-pastilla);
+}
+
+.perfil__record {
+  font-family: var(--letra-marcador);
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.perfil__equipos {
+  color: var(--tinta-suave);
+}
+
+.perfil .acciones,
+.perfil .formulario,
+.perfil .confirmacion {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.confirmacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background-color: var(--rival-claro);
+  border-radius: var(--radio-control);
+}
+
+.confirmacion__pregunta {
+  flex-basis: 100%;
+  font-weight: 600;
+}
+
+.formulario--renombrar {
+  flex-flow: row wrap;
+  align-items: flex-end;
+}
+
+.formulario--renombrar .campo {
+  flex-basis: 100%;
+}
+
+/* Equipos */
+.lista-equipos {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.equipo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.equipo__cabeza {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.equipo__nombre {
+  font-family: var(--letra-marcador);
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.equipo__cupo {
+  flex-shrink: 0;
+  font-family: var(--letra-marcador);
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.equipo__vacio {
+  color: var(--tinta-suave);
+}
+
+.equipo__pokemon {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.mini {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.375rem 0.25rem 0.5rem;
+  text-align: center;
+  background-color: var(--blanco);
+  border: 2px solid var(--punto);
+  border-radius: var(--radio-control);
+}
+
+.mini--hueco {
+  min-height: 7.5rem;
+  background-color: transparent;
+  border-style: dashed;
+}
+
+.mini__sprite {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+}
+
+.mini__nombre {
+  font-size: 0.85rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ─── Tipos (un color por tipo, con una sola variable) ─── */
+[data-tipo="normal"] { --color-tipo: var(--tipo-normal); }
+[data-tipo="fire"] { --color-tipo: var(--tipo-fire); }
+[data-tipo="water"] { --color-tipo: var(--tipo-water); }
+[data-tipo="electric"] { --color-tipo: var(--tipo-electric); }
+[data-tipo="grass"] { --color-tipo: var(--tipo-grass); }
+[data-tipo="ice"] { --color-tipo: var(--tipo-ice); }
+[data-tipo="fighting"] { --color-tipo: var(--tipo-fighting); }
+[data-tipo="poison"] { --color-tipo: var(--tipo-poison); }
+[data-tipo="ground"] { --color-tipo: var(--tipo-ground); }
+[data-tipo="flying"] { --color-tipo: var(--tipo-flying); }
+[data-tipo="psychic"] { --color-tipo: var(--tipo-psychic); }
+[data-tipo="bug"] { --color-tipo: var(--tipo-bug); }
+[data-tipo="rock"] { --color-tipo: var(--tipo-rock); }
+[data-tipo="ghost"] { --color-tipo: var(--tipo-ghost); }
+[data-tipo="dragon"] { --color-tipo: var(--tipo-dragon); }
+[data-tipo="dark"] { --color-tipo: var(--tipo-dark); }
+[data-tipo="steel"] { --color-tipo: var(--tipo-steel); }
+[data-tipo="fairy"] { --color-tipo: var(--tipo-fairy); }
+[data-tipo="sin-tipo"] { --color-tipo: var(--tipo-sin-tipo); }
+
+.tipos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.tipo {
+  padding: 0.125rem 0.625rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background-color: var(--color-tipo, var(--tipo-sin-tipo));
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio-pastilla);
+}
+
+/* ─── Buscador y ficha ─── */
+.estado:empty {
+  display: none;
+}
+
+.estado__mensaje {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  font-weight: 600;
+  border: var(--borde);
+  border-radius: var(--radio-control);
+}
+
+.estado--cargando .estado__mensaje {
+  background-color: var(--senal-claro);
+}
+
+.estado--cargando .estado__mensaje::before {
+  content: "";
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid var(--tinta);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+.estado--error .estado__mensaje {
+  color: var(--error);
+  background-color: var(--error-claro);
+  border-color: var(--error);
+  border-left-width: 8px;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ficha {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem;
+}
+
+.ficha__retrato {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  background-image: radial-gradient(ellipse 42% 9% at 50% 86%, var(--punto) 0 98%, transparent 100%);
+  border-radius: var(--radio-control);
+}
+
+.ficha__sprite {
+  width: 192px;
+  height: 192px;
+  image-rendering: pixelated;
+}
+
+.ficha__datos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.ficha__numero {
+  font-family: var(--letra-marcador);
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta-suave);
+}
+
+.ficha__nombre {
+  font-family: var(--letra-marcador);
+  font-size: 2.5rem;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.ficha__subtitulo {
+  margin-bottom: 0.5rem;
+  font-family: var(--letra-marcador);
+  font-size: 1.25rem;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.stats__fila {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stats__nombre {
+  font-weight: 600;
+}
+
+.stats__valor {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stats__numero {
+  font-family: var(--letra-marcador);
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.lista-movimientos {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.movimiento-ficha {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--blanco);
+  border: 2px solid var(--tinta);
+  border-left: 10px solid var(--color-tipo, var(--tipo-sin-tipo));
+  border-radius: var(--radio-control);
+}
+
+.movimiento-ficha__nombre {
+  font-weight: 700;
+}
+
+.movimiento-ficha__detalle {
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+}
+
+.ficha__agregar {
+  padding-top: 1rem;
+  border-top: 2px dashed var(--punto);
+}
+
+/* ─── Barras (meter): HP en el duelo y stats en la ficha ─── */
+meter {
+  width: 100%;
+  height: 14px;
+  appearance: none;
+  background: none;
+  border-radius: 4px;
+}
+
+meter::-webkit-meter-bar {
+  height: 100%;
+  background: var(--punto);
+  border: 0;
+  border-radius: 4px;
+}
+
+meter::-webkit-meter-optimum-value {
+  background: var(--jugador);
+}
+
+meter::-webkit-meter-suboptimum-value {
+  background: var(--senal);
+}
+
+meter::-webkit-meter-even-less-good-value {
+  background: var(--rival);
+}
+
+meter::-moz-meter-bar {
+  background: var(--jugador);
+}
+
+meter:-moz-meter-sub-optimum::-moz-meter-bar {
+  background: var(--senal);
+}
+
+meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+  background: var(--rival);
+}
+
+.stats__barra::-webkit-meter-optimum-value {
+  background: var(--tinta);
+}
+
+.stats__barra::-moz-meter-bar {
+  background: var(--tinta);
+}
+
+/* ─── Duelo ─── */
+.resultado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 1.25rem 1.5rem;
+  animation: aparecer 0.35s ease-out;
+}
+
+.resultado--victoria {
+  border-color: var(--jugador);
+  background-color: var(--jugador-claro);
+  box-shadow: 4px 4px 0 var(--jugador);
+}
+
+.resultado--derrota {
+  border-color: var(--rival);
+  background-color: var(--rival-claro);
+  box-shadow: 4px 4px 0 var(--rival);
+}
+
+.resultado__titulo {
+  font-family: var(--letra-marcador);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.resultado__detalle {
+  flex: 1 1 18rem;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.arena {
+  display: grid;
+  grid-template-areas:
+    "ia"
+    "jugador"
+    "movimientos"
+    "registro";
+  gap: 1rem;
+}
+
+.luchador {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "bando sprite"
+    "nombre sprite"
+    "tipos sprite"
+    "hp hp"
+    "reserva reserva";
+  align-items: start;
+  gap: 0.25rem 0.75rem;
+  padding: 1rem 1.25rem 1.25rem;
+  border-top-width: 10px;
+}
+
+.luchador--ia {
+  grid-area: ia;
+  border-top-color: var(--rival);
+}
+
+.luchador--jugador {
+  grid-area: jugador;
+  border-top-color: var(--jugador);
+}
+
+.luchador__bando {
+  grid-area: bando;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.luchador--ia .luchador__bando {
+  color: var(--rival);
+}
+
+.luchador--jugador .luchador__bando {
+  color: var(--jugador);
+}
+
+.luchador__nombre {
+  grid-area: nombre;
+  font-family: var(--letra-marcador);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.luchador .tipos {
+  grid-area: tipos;
+}
+
+.luchador__sprite {
+  grid-area: sprite;
+  width: 112px;
+  height: 112px;
+  image-rendering: pixelated;
+}
+
+.luchador--debilitado .luchador__sprite {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+/* El marcador de HP: barra gruesa partida en 10 segmentos, como un tablero. */
+.hp {
+  grid-area: hp;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "etiqueta texto"
+    "barra barra";
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.hp__etiqueta {
+  grid-area: etiqueta;
+  font-family: var(--letra-marcador);
+  font-weight: 700;
+}
+
+.hp__texto {
+  grid-area: texto;
+  justify-self: end;
+  font-family: var(--letra-marcador);
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.hp__barra {
+  grid-area: barra;
+  height: 26px;
+  mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 4px), transparent calc(10% - 4px) 10%);
+}
+
+.reserva {
+  grid-area: reserva;
+  display: flex;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+.reserva__item {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+}
+
+.luchador--jugador .reserva__item--en-pie,
+.luchador--jugador .reserva__item--peleando {
+  background-color: var(--jugador);
+}
+
+.luchador--ia .reserva__item--en-pie,
+.luchador--ia .reserva__item--peleando {
+  background-color: var(--rival);
+}
+
+.reserva__item--peleando {
+  outline: 3px solid var(--senal);
+  outline-offset: 1px;
+}
+
+.reserva__item--debilitado {
+  background-color: transparent;
+  border-color: var(--tinta-suave);
+  border-style: dashed;
+}
+
+.reserva__texto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.movimientos {
+  grid-area: movimientos;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.movimientos__titulo {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-family: var(--letra-marcador);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.movimientos__botones {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.625rem;
+}
+
+.movimiento {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+  min-height: 72px;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  background-color: var(--blanco);
+  border: var(--borde);
+  border-left: 12px solid var(--color-tipo, var(--tipo-sin-tipo));
+  border-radius: var(--radio-control);
+  box-shadow: 3px 3px 0 var(--tinta);
+  cursor: pointer;
+}
+
+.movimiento:hover:not(:disabled) {
+  background-color: var(--color-tipo, var(--tipo-sin-tipo));
+}
+
+.movimiento:active:not(:disabled) {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+
+.movimiento:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.movimiento__nombre {
+  font-family: var(--letra-marcador);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.movimiento__detalle,
+.movimiento__pp {
+  font-size: 0.8rem;
+  color: var(--tinta-suave);
+}
+
+.movimiento__pp {
+  font-variant-numeric: tabular-nums;
+}
+
+.registro {
+  grid-area: registro;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1rem 1.25rem;
+}
+
+.registro__titulo {
+  margin-bottom: 0.5rem;
+  font-family: var(--letra-marcador);
+  font-size: 1.25rem;
+}
+
+.registro__lista {
+  max-height: 16rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding-right: 0.25rem;
+}
+
+.registro__item {
+  font-size: 0.9rem;
+}
+
+.registro__item--turno {
+  margin-top: 0.5rem;
+  padding-top: 0.375rem;
+  font-family: var(--letra-marcador);
+  font-weight: 700;
+  border-top: 2px solid var(--punto);
+}
+
+.registro__item--turno:first-child {
+  margin-top: 0;
+}
+
+.registro__item--ataque {
+  padding-left: 0.625rem;
+  border-left: 4px solid var(--tinta-suave);
+}
+
+.registro__item[data-bando="jugador"] {
+  border-left-color: var(--jugador);
+}
+
+.registro__item[data-bando="ia"] {
+  border-left-color: var(--rival);
+}
+
+.registro__item--debilitado,
+.registro__item--fin {
+  font-weight: 700;
+}
+
+.registro__hp {
+  height: 8px;
+  margin-top: 0.25rem;
+}
+
+/* ─── Pie ─── */
+.pie {
+  padding: 1.25rem var(--espacio);
+  font-size: 0.85rem;
+  color: var(--papel-claro);
+  background-color: var(--tinta);
+}
+
+.pie a {
+  color: var(--senal);
+}
+
+.pie p + p {
+  margin-top: 0.25rem;
+}
+
+/* ─── Tablet (600px) ─── */
+@media (min-width: 600px) {
+  .formulario--linea {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .formulario--linea .campo {
+    flex: 1;
+    max-width: 28rem;
+  }
+
+  .formulario--linea .boton {
+    margin-top: 1.75rem;
+  }
+
+  .ficha__agregar {
+    flex-wrap: wrap;
+  }
+
+  .ficha__agregar .mensaje-exito {
+    flex-basis: 100%;
+  }
+
+  .lista-perfiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .equipo__pokemon {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .ficha {
+    grid-template-columns: 220px 1fr;
+  }
+
+  .ficha__movimientos,
+  .ficha__agregar {
+    grid-column: 1 / -1;
+  }
+
+  .lista-movimientos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .luchador__sprite {
+    width: 144px;
+    height: 144px;
+  }
+}
+
+/* ─── Laptop (900px) ─── */
+@media (min-width: 900px) {
+  .cabecera {
+    flex-wrap: nowrap;
+    padding: 0.75rem 1.5rem;
+  }
+
+  .navegacion {
+    order: 0;
+    width: auto;
+    margin-left: 1.5rem;
+  }
+
+  .navegacion__lista {
+    display: flex;
+  }
+
+  .navegacion__enlace {
+    padding: 0.25rem 1rem;
+  }
+
+  .vista__titulo {
+    font-size: 2.75rem;
+  }
+
+  .lista-equipos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ficha {
+    grid-template-columns: 220px 1fr 1fr;
+    align-items: start;
+  }
+
+  .ficha__movimientos {
+    grid-column: auto;
+  }
+
+  .lista-movimientos {
+    grid-template-columns: 1fr;
+  }
+
+  .arena {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "jugador ia"
+      "movimientos movimientos"
+      "registro registro";
+  }
+
+  .movimientos__botones {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ─── Escritorio (1200px) ─── */
+@media (min-width: 1200px) {
+  .contenido {
+    padding-top: 2rem;
+  }
+
+  .lista-perfiles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .arena {
+    grid-template:
+      "jugador ia registro" auto
+      "movimientos movimientos registro" 1fr
+      / 1fr 1fr 22rem;
+    align-items: start;
+  }
+
+  .registro {
+    height: 100%;
+  }
+
+  .registro__lista {
+    max-height: 30rem;
+  }
+
+  .luchador__sprite {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+/* Quien prefiere menos movimiento no ve animaciones. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
